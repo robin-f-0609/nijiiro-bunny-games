@@ -67,8 +67,8 @@ function boot(IMG) {
   function land_(l) { cur !== l && free(cur); cur = l; nxt = null; if (cur.age < 0) cur.age = 0; if (cur.pl && cur.start == null) cur.start = 0; if (l.bridge) enter(l.bridge); else onShow(cur); }
   const free = l => { gl.deleteTexture(l.tt0); l.kt && gl.deleteTexture(l.kt); l.pt && gl.deleteTexture(l.pt); };
   function goto(id) { st.page = id; save(); hideUI(); busy = { k: 'fade', t: 0, id }; }
-  // 窓から入る・見あげる・本がひらく：めくった先の、文章のないページから自動で始まる
-  function enter({ v, id }) { busy = { k: v, t: 0, id }; if (v === 'door') { Aud.puff(.5, 5200, 900, 1.1); Aud.swell([50, 57, 62, 66], 8); } if (v === 'look') Aud.swell([55, 62, 66, 71], 6); if (v === 'open') shutBook(); }
+  // 窓から入る・見あげる・夜になって明ける：めくった先の、文章のないページから自動で始まる
+  function enter({ v, id }) { busy = { k: v, t: 0, id }; if (v === 'door') { Aud.puff(.5, 5200, 900, 1.1); Aud.swell([50, 57, 62, 66], 8); } if (v === 'look') Aud.swell([55, 62, 66, 71], 6); if (v === 'open') $('yoru').classList.add('on'); }
   const canTurn = () => cur.over && (cur.s.end || !!after());
   function next() { if (!ready() || !canTurn()) return; if (cur.s.end) return finish(); prep(after().id); turn.k = Math.max(peek, .01); peek = 0; Aud.page(); commit(); }
   function prev() { if (!ready()) return; const b = before(); if (!b) return; lift(b.id); Aud.page(); commit(); }
@@ -149,7 +149,7 @@ function boot(IMG) {
   function act(dt) { const b = busy; b.t += dt; const swap = (o = {}) => { const l = new Leaf(b.id); Object.assign(l, o); land_(l); };
     if (b.k === 'door') { cur.door = clamp(b.t / 1.7, 0, 1); if (b.t > 1.45) cur.dim = 1 - ease((b.t - 1.45) / .3); if (b.t > 1.8) { swap({ rev: 1, start: 9, wd: 1, dim: 0, slow: .9 }); cur.step(0); cur.cam.S *= .72; busy = { k: 'in', t: 0, d: 1.2 }; } }
     else if (b.k === 'look') { cur.slow = 1.2; cur.pan[1] -= dt * .5; cur.light = Math.min(1.6, cur.light + dt); cur.dim = 1 - ease((b.t - .5) / 1.1); if (b.t > 1.7) { swap({ rev: 1, start: 9, wd: 1, dim: 0, slow: 1.1, rb: 0 }); cur.step(0); cur.cam.foc[1] += .14; busy = { k: 'in', t: 0, d: 1.6 }; Aud.arp(SCALE, .15, .62); } }
-    else if (b.k === 'open') { if (b.t > 3.3) { unshut(); swap({ rev: 1, start: 9, wd: 1, dim: 0 }); busy = { k: 'in', t: 0, d: 1.6 }; } }
+    else if (b.k === 'open') { if (b.t > 2.8) { swap({ rev: 1, start: 9, wd: 1, dim: 0, tt: -2 }); $('yoru').classList.remove('on'); busy = { k: 'in', t: 0, d: .05 }; } } // 長い時間：ゆっくり暗くなり、暗い中から棚が見えて、そのあと文章が始まる
     else if (b.k === 'fade') { cur.dim = 1 - ease(b.t / .3); if (b.t > .32) { swap({ rev: 1, start: 9, wd: 1, dim: 0 }); cur.snap(); cur.dk = 1; if (st.opened && cur.g.fold) cur.fold = 1; busy = { k: 'in', t: 0, d: .4 }; } }
     else if (b.k === 'in') { cur.dim = ease(b.t / b.d); shut = Math.max(0, shut - dt * 1.2); if (cur.dim >= 1 && shut <= 0) busy = null; } }
   size(); cur = new Leaf(st.page); if (st.page !== 'P01') Object.assign(cur, { rev: 1, start: 9, wd: 1 }); onShow(cur); new ResizeObserver(size).observe(cv); save();
