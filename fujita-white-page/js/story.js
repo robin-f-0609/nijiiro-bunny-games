@@ -97,6 +97,8 @@ const pages = [
   page('P51', '', [{ text: 'この本が、\nろびんとだいちに出会うのは、\nもう少し先のお話。', wait: 1, slow: 4 }, { text: 'おしまい', wait: 1.8, slow: 10, big: 1.35 }], { quiet: true, nextLabel: 'もう いちまい' }),
   page('P52', '', state => [{ text: 'かいた人', wait: .8, slow: 4 }, { text: (state.mark || []).length ? 'ふじた　と' : 'ふじた', wait: .8, slow: 5 }], { quiet: true, end: true, nextLabel: 'ほんを とじる' })
 ];
+// もくじ：場面のはじまりのページと見出し。読む子が名前を選ぶ場面では、見出しで答えを言わない
+const MOKUJI = [['P01', 'まっしろなページ'], ['P04a', '月の学校のロケット'], ['P05', '地球に着いた'], ['P07', 'どこまでも青い水'], ['P10', '緑のふさふさ'], ['P10c', '今日は、ピピ'], ['P14', '今日は、ウサコ'], ['P15', '空から、ぽつん'], ['P16', '大きな木の下'], ['P21', 'ピーカン、ピーカン！'], ['P26b', '本になった'], ['P28', 'まんまるの夜'], ['P33', 'ひとりぶんの わくわく'], ['P39', '旅のページ'], ['P43', '月へ'], ['P47', '深く考えないこと'], ['P49', 'それから'], ['P51', 'おしまい']];
 function route(state) {
   return pages.filter(p => !(/^P10[ab]/.test(p.id) && p.id !== (state.woods === 'kyuri' ? 'P10b' : 'P10a')) && !(/^P08/.test(p.id) && p.id !== (state.sea === 'bath' ? 'P08b' : 'P08a')) && !(/^P20/.test(p.id) && p.id !== ({ drops: 'P20a', hat: 'P20b', three: 'P20c' }[state.rain] || 'P20a')));
 }
