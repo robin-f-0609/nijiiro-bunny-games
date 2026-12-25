@@ -88,7 +88,7 @@ h1{margin:5px 0 0;font:600 22px/1.2 var(--hand);letter-spacing:0;white-space:now
 <div class="sign"><img src="hondana/logo.webp" alt="にじいろばにー"><h1>おはなしの ほんだな</h1></div>
 </header>
 <div id="rows"></div>
-<noscript><p style="position:relative;z-index:9;padding:40px"><a style="color:#fff" href="fujita-white-page/index.html">ふじた ちきゅう旅行記</a></p></noscript>
+<noscript><p style="position:relative;z-index:9;padding:40px"><a style="color:#fff" href="fujita-white-page/index.html">ふじた ちきゅう旅行記</a><br><a style="color:#fff" href="nijiiro-okurimono/index.html">にじいろの贈り物</a></p></noscript>
 <footer class="memo"><p>親子で読み聞かせても、ひとりで読んでも。<br>音を出さなくても遊べます。<br>つづきは、同じブラウザにのこります。</p><a href="https://nijiirobunny.com">にじいろばにー 公式サイト</a></footer>
 </main>
 <div class="night"></div><div class="edge"></div>
@@ -97,6 +97,8 @@ h1{margin:5px 0 0;font:600 22px/1.2 var(--hand);letter-spacing:0;white-space:now
 const BOOKS = [
   { id: 'fujita-white-page', name: 'ふじた ちきゅう旅行記', href: 'fujita-white-page/index.html', cover: 'fujita-white-page/img/cover.webp',
     save: 'nijiiro:fujita-white-page:into:v1', first: 'P01', peek: 'hondana/photo.webp', gift: 'hondana/carrot.webp' },
+  { id: 'nijiiro-okurimono', name: 'にじいろの贈り物', href: 'nijiiro-okurimono/index.html', cover: 'nijiiro-okurimono/img/hyoshi.webp',
+    save: 'nijiiro:nijiiro-okurimono:v1', first: 'P01', peek: 'nijiiro-okurimono/img/tegami.webp', gift: 'nijiiro-okurimono/img/sock.webp', giftW: .21 },
 ];
 {
   const SPINES = [[88,430],[74,500],[102,392],[70,470],[82,528],[96,410],[68,486],[86,444],[110,372],[76,512],[64,428],[92,476]];
@@ -123,7 +125,7 @@ const BOOKS = [
     if (b.href) { el('span', 'leak', a); for (let i = 0; i < 4; i++) el('span', 'mo', a).style.cssText = `--y:${22 + i * 17}%;--x:${14 + i * 9}px;--d:${3 + i * .28}s`; }
     const word = !b.href ? 'つぎの おはなし' : s.page && s.page !== b.first ? 'つづきから よむ' : done ? 'また よむ' : 'よんでみる';
     el('span', 'tag', a).textContent = word; a.setAttribute('aria-label', `${b.name}。${word}`);
-    if (b.gift && done) { const g = el('span', 'gift', a); pic(b.gift, g); }
+    if (b.gift && done) { const g = el('span', 'gift', a); pic(b.gift, g); if (b.giftW) g.style.width = `calc(var(--bh)*${b.giftW})`; }
     a.onclick = e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); b.href ? hold(b, a) : koto(4); };
   }
   function draw() {
