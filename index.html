@@ -8,7 +8,8 @@
 <meta name="theme-color" content="#1c1d47">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Klee+One:wght@600&family=Zen+Maru+Gothic:wght@500;700&display=swap">
 <style>
-:root{color-scheme:light;--ink:#40372e;--hand:"Klee One","Hiragino Maru Gothic ProN",sans-serif;--bh:clamp(220px,38vh,460px);--win:min(56vw,27vh);--k:calc(var(--bh)/574);--bw:calc(var(--bh)*.72);--sw:calc(var(--bh)*.2)}
+:root{color-scheme:light;--ink:#40372e;--hand:"Klee One","Hiragino Maru Gothic ProN",sans-serif;--bh:clamp(220px,38vh,460px);--win:min(56vw,27vh)}
+:root,.hand{--k:calc(var(--bh)/574);--bw:calc(var(--bh)*.7076);--sw:calc(var(--bh)*.2)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{background:#1c1d47}
 body{margin:0;color:var(--ink);font:500 15px/1.9 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;-webkit-user-select:none;user-select:none;overflow-x:clip}
@@ -47,45 +48,45 @@ h1{margin:5px 0 0;font:600 22px/1.2 var(--hand);letter-spacing:0;white-space:now
 .s.lean{rotate:11deg;transform-origin:100% 100%;margin-left:calc(var(--bh)*.17);box-shadow:none}
 .s.t{animation:ko .5s}@keyframes ko{0%,100%{transform:none}22%{transform:translateY(-7px) rotate(-3.2deg)}48%{transform:rotate(2.4deg)}70%{transform:rotate(-1.2deg)}}
 .gap{flex:none;width:calc(var(--bh)*.44)}
-.hint{position:absolute;left:0;right:0;top:calc(100% + 34px);margin:0;text-align:center;font:600 17px/1.6 var(--hand);color:#fbe9c4;text-shadow:0 1px 8px #0b0c2c;transition:opacity .5s .5s}.out .hint{opacity:0;transition:opacity .15s}
-/* 題名の入った本：しまってあるときは背表紙、さわると引き出されて表紙がこちらを向く */
-.book{position:relative;flex:none;display:block;height:var(--bh);width:var(--sw);margin:0 1px;color:inherit;text-decoration:none;perspective:1100px;z-index:2;touch-action:manipulation;transition:width .8s .22s cubic-bezier(.45,0,.2,1),margin .8s .22s cubic-bezier(.45,0,.2,1)}
-.book.open{width:var(--bw);margin:0 calc(var(--bh)*.07) 0 calc(var(--bh)*.035);z-index:3}
-.cv{position:absolute;left:0;top:0;width:var(--bw);height:100%;transform-style:preserve-3d;transform-origin:0 50%;transform:translateX(var(--sw)) rotateY(90deg);transition:transform .8s .22s cubic-bezier(.45,0,.2,1)}
-.open .cv{transform:translateZ(calc(var(--bw)*-.13)) rotateY(-15deg)}
-.book:not(.open):hover .cv,.book:not(.open):focus-visible .cv{transform:translate(var(--sw),-7px) rotateY(90deg);transition:transform .25s}
-.book.open.still:hover .cv,.book.open.still:focus-visible .cv{transform:translate3d(0,-5px,calc(var(--bw)*-.08)) rotateY(-9deg);transition:transform .4s}
+.hint{position:absolute;left:0;right:0;top:calc(100% + 34px);margin:0;text-align:center;font:600 17px/1.6 var(--hand);color:#fbe9c4;text-shadow:0 1px 8px #0b0c2c;}
+/* 題名の入った本：棚では背表紙だけ */
+.book{position:relative;flex:none;display:block;height:var(--bh);width:var(--sw);margin:0 1px;color:inherit;text-decoration:none;z-index:2;touch-action:manipulation;-webkit-touch-callout:none}
+.book .bs{transition:translate .25s}.book:hover .bs,.book:focus-visible .bs{translate:0 -7px}.book.away .bs{visibility:hidden}
 /* しまってある本は、ときどき少しだけ顔を出す */
-.book:not(.open){animation:nudge 8s 3s infinite}.book:not(.open)+.book:not(.open){animation-delay:3.35s}@keyframes nudge{0%,9%,100%{transform:none}3%{transform:translateY(-7px)}6%{transform:translateY(-5px)}}
-.book.pull{animation:pull 1.05s both}@keyframes pull{0%{transform:none}24%{transform:translateY(-6.5%) scale(1.03)}60%{transform:translateY(-6.5%) scale(1.05)}100%{transform:none}}
+.book{animation:nudge 8s 3s infinite}.book+.book{animation-delay:3.35s}.book.away{animation:none}@keyframes nudge{0%,9%,100%{transform:none}3%{transform:translateY(-7px)}6%{transform:translateY(-5px)}}
+/* 手元の本：棚から抜けて、大きくなりながら表紙を向く */
+.hand{--bh:min(calc(76vw/.7076),calc(100vh - 250px));position:fixed;inset:0;z-index:15;display:grid;place-content:center;justify-items:center;align-items:center;gap:26px;overflow:hidden;touch-action:none}
+.hand::before{content:"";position:absolute;inset:0;background:radial-gradient(80% 60% at 50% 45%,rgba(28,22,66,.62),rgba(8,8,34,.88));opacity:0;transition:opacity .7s .25s}.hand.on::before{opacity:1}
+.fly{position:relative;display:block;width:var(--bw);height:var(--bh);color:inherit;text-decoration:none;perspective:calc(var(--bh)*3.2);transform-origin:0 0;will-change:transform;touch-action:manipulation;-webkit-touch-callout:none}
+.cv{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:0 50%}
+.ui{position:relative;display:grid;justify-items:center;gap:10px}
+.ui button{border:0;background:none;padding:10px 18px;min-height:44px;font:600 16px/1.4 var(--hand);color:#fbe9c4;cursor:pointer}
+.hand :is(.ui,.peek,.leak,.mo){opacity:0;transition:opacity .4s}.hand:not(.near) :is(.leak,.mo){display:none}.hand.near :is(.ui,.peek){opacity:1}.hand:not(.near) .ui{pointer-events:none}.peek{translate:0 45%;transition:opacity .3s,translate .5s!important}.near .peek{translate:none}
+@media (orientation:landscape) and (max-height:620px){.hand{--bh:calc(100vh - 92px);grid-auto-flow:column;gap:44px}}
 .cv>img{position:absolute;inset:0;width:100%;height:100%;border-radius:2.400%/1.700%;box-shadow:-10px 9px 20px rgba(10,6,30,.55)}
-.bs{position:absolute;right:100%;top:0;width:var(--sw);height:100%;transform-origin:100% 50%;transform:rotateY(-90deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;background:50% 100%/100% 100%;border-radius:3px 3px 1px 1px;box-shadow:-5px 4px 9px rgba(12,8,40,.4)}
+.bs{position:absolute;inset:0;background:50% 100%/100% 100%;border-radius:3px 3px 1px 1px;box-shadow:-5px 4px 9px rgba(12,8,40,.4)}
+.cv .bs{inset:0 100% 0 auto;width:var(--sw);transform-origin:100% 50%;transform:rotateY(-90deg);backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .bs span{position:absolute;left:11%;right:11%;top:6.5%;height:71%;display:flex;align-items:center;justify-content:center;background:url(hondana/label.webp) 0 0/100% 100%;writing-mode:vertical-rl;font:600 calc(var(--bh)*min(.07,.63/var(--n)))/1 var(--hand);white-space:nowrap;color:#33281d;filter:drop-shadow(-1px 2px 2px rgba(20,8,10,.5))}
 .bs rt{font-size:.42em;line-height:1}
 .pg{position:absolute;left:100%;top:.9%;bottom:.6%;width:calc(var(--bh)*.11);transform-origin:0 50%;transform:rotateY(90deg);background:repeating-linear-gradient(90deg,#f7e7bd 0 1px,#dcc48f 1px 2px,#f2dfae 2px 4px);border-right:3px solid #4b2f24}
-/* 表紙が見えているときだけ出すもの */
-.peek,.tag{transition:opacity .35s .85s,transform .35s .85s}.book:not(.open) :is(.peek,.tag){opacity:0;transition:opacity .15s;pointer-events:none}.book:not(.open) .peek{transform:translateY(40%)}.book:not(.open) :is(.leak,.mo){display:none}
 .leak{position:absolute;left:95%;top:-3%;width:34%;height:106%;translate:-14% 0;background:radial-gradient(closest-side,rgba(255,240,186,.95),rgba(255,206,116,.42) 46%,transparent);mix-blend-mode:screen;pointer-events:none;animation:leak 6.5s 3s both infinite}
 @keyframes leak{0%,46%,100%{opacity:.12;scale:.8 1}62%{opacity:1;scale:1.15 1}74%{opacity:.72;scale:1 1}}
 .mo{position:absolute;left:102%;top:var(--y);width:6px;height:6px;border-radius:50%;background:#fff3c8;box-shadow:0 0 9px 3px rgba(255,220,140,.8);opacity:0;pointer-events:none;animation:mo 6.5s var(--d) infinite}
 @keyframes mo{0%,54%{opacity:0;transform:none}64%{opacity:1}100%{opacity:0;transform:translate(var(--x),-86px) scale(.4)}}
 .peek{position:absolute;right:9%;top:calc(var(--bh)*-.115);width:26%;rotate:6deg}
-.tag{position:absolute;left:50%;top:calc(100% + 30px);min-width:148px;height:47px;translate:-46% 0;padding:0 16px 2px 32px;display:grid;place-items:center;background:url(hondana/tag.webp) 0 0/100% 100%;font:600 17px/1 var(--hand);white-space:nowrap;rotate:-2deg;transform-origin:14px 50%;filter:drop-shadow(-2px 5px 5px rgba(10,6,30,.5));animation:tg 5s infinite ease-in-out}
-.tag::before{content:"";position:absolute;left:12px;bottom:58%;width:2px;height:46px;background:#c9a268;rotate:9deg;transform-origin:50% 100%}
+.tag{position:relative;cursor:pointer;min-width:148px;height:47px;padding:0 16px 2px 32px;display:grid;place-items:center;background:url(hondana/tag.webp) 0 0/100% 100%;font:600 17px/1 var(--hand);white-space:nowrap;rotate:-2deg;transform-origin:14px 50%;filter:drop-shadow(-2px 5px 5px rgba(10,6,30,.5));animation:tg 5s infinite ease-in-out}
 @keyframes tg{0%,100%{rotate:-3deg}50%{rotate:1.5deg}}
 /* 読み終えたお話から来たもの */
-.gift{position:absolute;z-index:4;bottom:-19px;left:calc(var(--bh)*-.2);width:calc(var(--bh)*var(--gw));pointer-events:none;transform-origin:0 100%;transition:left .6s .3s,scale .6s .3s}.gift img{display:block;width:100%;filter:drop-shadow(-2px 5px 3px rgba(20,10,30,.6))}
-.book+.book.open .gift{left:calc(var(--bh)*-.03)}
-.book:not(.open) .gift{left:calc(var(--sw)*.5 - var(--bh)*var(--gw)*var(--gs)*.5);scale:var(--gs)}
+.gift{position:absolute;z-index:4;bottom:-19px;left:0;right:0;margin:auto;width:calc(var(--bh)*.19);pointer-events:none}.gift img{display:block;width:100%;filter:drop-shadow(-2px 5px 3px rgba(20,10,30,.6))}
 /* 棚の下のメモ */
 .memo{position:relative;z-index:2;margin:64px auto 0;width:min(330px,88vw);padding:24px 26px 22px;background:url(hondana/paper.webp) 0 0/100% 100%;rotate:.8deg;font-size:14px;filter:drop-shadow(-3px 7px 7px rgba(10,8,36,.45))}
 .memo p{margin:0 0 8px}.memo a{color:inherit;display:inline-block;padding:6px 0;text-underline-offset:4px}
 /* 手に取る：絵本の表紙の画面と同じ置き方 */
 .hold{position:fixed;inset:0;z-index:20;display:grid;place-content:center;justify-items:center;align-items:center;gap:20px;overflow:hidden}
-.hold::before{content:"";position:absolute;inset:0;background:radial-gradient(90% 70% at 50% 44%,#fdf3df,#efdcba 70%,#dfc79f);animation:cream .75s .5s both}@keyframes cream{from{opacity:0}}
+.hold::before{content:"";position:absolute;inset:0;background:radial-gradient(90% 70% at 50% 44%,#fdf3df,#efdcba 70%,#dfc79f);animation:cream .6s .15s both}@keyframes cream{from{opacity:0}}
 .hold .bk{position:relative;display:block;width:min(88vw,calc((100vh - 128px)*.7076));aspect-ratio:1055/1491;perspective:1700px}
 .hold img{position:absolute;inset:0;width:100%;height:100%;border-radius:2.4%/1.7%;box-shadow:0 14px 30px rgba(60,32,10,.45)}
-.hold i{position:relative;font:600 21px/1 var(--hand);animation:cream .5s 1s both}
+.hold i{position:relative;font:600 21px/1 var(--hand);animation:cream .5s .6s both}
 @media (orientation:landscape){.hold{grid-auto-flow:column;gap:44px}.hold .bk{width:min(50vw,calc((100vh - 40px)*.7076))}}
 :root{--lx:80vw}
 @media (min-width:960px),(min-width:640px) and (max-height:520px){:root{--lx:calc(50vw + var(--win)*1.15)}.top{height:calc(var(--win) + 34px)}.win{left:calc(50% - var(--win)/2)}.sign{left:auto;right:calc(50% + var(--win)*.5 + 46px);top:34%;width:312px;height:114px;padding:18px 16px 0 30px}.sign img{width:136px}h1{font-size:26px}.row{margin-top:34px}}
@@ -113,7 +114,7 @@ const BOOKS = [
   { id: 'fujita-white-page', name: 'ふじた ちきゅう旅行記', title: 'ふじた ちきゅう旅行記《りょこうき》', spine: 'hondana/spine-fujita.webp', href: 'fujita-white-page/index.html', cover: 'fujita-white-page/img/cover.webp',
     save: 'nijiiro:fujita-white-page:into:v1', first: 'P01', peek: 'hondana/photo.webp', gift: 'hondana/carrot.webp' },
   { id: 'nijiiro-okurimono', name: 'にじいろの贈り物', title: 'にじいろの贈《おく》り物《もの》', spine: 'hondana/spine-okurimono.webp', href: 'nijiiro-okurimono/index.html', cover: 'nijiiro-okurimono/img/hyoshi.webp',
-    save: 'nijiiro:nijiiro-okurimono:v1', first: 'P01', peek: 'nijiiro-okurimono/img/tegami.webp', gift: 'nijiiro-okurimono/img/sock.webp', giftW: .21 },
+    save: 'nijiiro:nijiiro-okurimono:v1', first: 'P01', peek: 'nijiiro-okurimono/img/tegami.webp', gift: 'nijiiro-okurimono/img/sock.webp' },
 ];
 {
   const SPINES = [[88,430],[74,500],[102,392],[70,470],[82,528],[96,410],[68,486],[86,444],[110,372],[76,512],[64,428],[92,476]];
@@ -121,7 +122,7 @@ const BOOKS = [
   const get = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
   const el = (t, c, p) => { const e = document.createElement(t); if (c) e.className = c; p && p.append(e); return e; };
   const pic = (src, p, c) => { const i = el('img', c, p); i.alt = ''; i.src = src; i.draggable = false; return i; };
-  let going = false, order = 0, out = null; // out：いま表紙を見せている本。はじめは、どれも背表紙
+  let going = false, order = 0;
 
   // ---- 音（さわったときだけ）
   let ac; const snd = f => { try { ac = ac || new (window.AudioContext || webkitAudioContext)(); ac.resume(); f(ac, ac.currentTime + .01); } catch (e) {} };
@@ -130,7 +131,7 @@ const BOOKS = [
   const koto = i => snd((a, t) => { hit(a, t, 190 + i * 13, .16, .09, 'triangle'); hit(a, t + .11, 150 + i * 11, .09, .08, 'triangle'); });
   const take = () => snd((a, t) => { rub(a, t, .42, .2); [62, 69, 74, 78].forEach((m, i) => hit(a, t + .34 + i * .11, 440 * 2 ** ((m - 69) / 12), .075, 1.3)); });
 
-  const slip = () => snd((a, t) => { rub(a, t, .5, .17); hit(a, t + .86, 170, .12, .1, 'triangle'); });
+  const slip = () => snd((a, t) => { rub(a, t, .42, .2); rub(a, t + .4, .8, .11); hit(a, t + 1.22, 170, .08, .12, 'triangle'); });
 
   // ---- 棚をならべる
   const spine = (p, lean) => { const c = order / 12 | 0, i = (order++ % 12 * [5, 7, 11, 1][c % 4] + c * 4) % 12, s = el('i', lean ? 's lean' : 's', p); s.style.cssText = `--i:${i};--w:${SPINES[i][0]};--h:${SPINES[i][1]}`; s.dataset.i = i; return SPINES[i][0]; };
@@ -146,22 +147,36 @@ const BOOKS = [
     l.style.setProperty('--n', len); return e;
   }
   function book(b, p, n) {
-    const s = get(b.save) || {}, done = (get(DONE) || {})[b.id], a = el('a', 'book', p); a.href = b.href; a.draggable = false;
-    if (b.peek) pic(b.peek, a, 'peek');
-    const cv = el('span', 'cv', a); pic(b.cover, cv); el('span', 'pg', cv); cv.append(back1(b, n));
-    el('span', 'leak', a); for (let i = 0; i < 4; i++) el('span', 'mo', a).style.cssText = `--y:${22 + i * 17}%;--x:${14 + i * 9}px;--d:${3 + i * .28}s`;
-    const word = s.page && s.page !== b.first ? 'つづきから よむ' : done ? 'また よむ' : 'よんでみる';
-    el('span', 'tag', a).textContent = word;
-    if (b.gift && done) { const g = el('span', 'gift', a), w = b.giftW || .56; pic(b.gift, g); g.style.cssText = `--gw:${w};--gs:${.19 / w}`; }
-    a.show = on => { a.classList.toggle('open', on); a.classList.remove('still', 'pull'); a.setAttribute('aria-label', on ? `${b.name}。${word}` : `${b.name}。本を ひきだす`); };
-    a.show(b.id === out); if (b.id === out) a.classList.add('still');
-    a.onclick = e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); a.classList.contains('open') ? a.classList.contains('still') && hold(b, a) : pull(b, a); };
+    const done = (get(DONE) || {})[b.id], a = el('a', 'book', p); a.href = b.href; a.draggable = false; a.append(back1(b, n));
+    a.setAttribute('aria-label', `${b.name}。本を ひきだす`);
+    if (b.gift && done) pic(b.gift, el('span', 'gift', a));
+    a.onclick = e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); pull(b, a, n); };
   }
-  // 背表紙をさわった本を引き出して、前に出ていた本は棚にもどす
-  function pull(b, a) {
-    if (going) return; slip(); out = b.id; rows.classList.add('out');
-    rows.querySelectorAll('.book.open').forEach(e => e.show(false));
-    a.show(true); a.classList.add('pull'); setTimeout(() => { if (a.classList.contains('open')) { a.classList.remove('pull'); a.classList.add('still'); } }, calm ? 0 : 1080);
+
+  // ---- 背表紙をさわる：棚から抜けて、手元まで来る。もう一度さわると、ひらく
+  let hand = null;
+  function pull(b, a, n) {
+    if (going || hand) return; slip();
+    const s = get(b.save) || {}, done = (get(DONE) || {})[b.id], word = s.page && s.page !== b.first ? 'つづきから よむ' : done ? 'また よむ' : 'よんでみる';
+    const h = hand = el('div', 'hand', document.body), fly = el('a', 'fly', h); fly.href = b.href; fly.draggable = false; fly.setAttribute('aria-label', `${b.name}。${word}`);
+    if (b.peek) pic(b.peek, fly, 'peek');
+    const cv = el('span', 'cv', fly); pic(b.cover, cv); el('span', 'pg', cv); cv.append(back1(b, n));
+    el('span', 'leak', fly); for (let i = 0; i < 4; i++) el('span', 'mo', fly).style.cssText = `--y:${22 + i * 17}%;--x:${14 + i * 9}px;--d:${.6 + i * .28}s`;
+    const ui = el('div', 'ui', h), tag = el('span', 'tag', ui), put = el('button', '', ui); tag.textContent = word; put.type = 'button'; put.textContent = 'たなに もどす';
+    // 棚の背表紙と、ぴったり重なるところから始める
+    const f = a.querySelector('.bs').getBoundingClientRect(), t = fly.getBoundingClientRect(), k = f.height / t.height, x = f.right - t.left, y = f.top - t.top;
+    const at = (z, up) => `translate(${x + f.width * (z - 1) / 2}px,${y - f.height * ((z - 1) / 2 + up)}px) scale(${k * z})`, D = calm ? 1 : 1500, half = t.width / 2;
+    const go = fly.animate([{ perspectiveOrigin: '-14% 50%', transform: at(1, 0), easing: 'cubic-bezier(.3,0,.4,1)' }, { perspectiveOrigin: '-14% 50%', transform: at(1.16, .05), offset: .3, easing: 'cubic-bezier(.5,0,.15,1)' }, { perspectiveOrigin: '50% 50%', transform: 'translate(0px,0px) scale(1)' }], { duration: D, fill: 'both' });
+    const turn = cv.animate([{ transform: 'translateX(0px) rotateY(90deg) translateX(0px)' }, { transform: 'translateX(0px) rotateY(90deg) translateX(0px)', offset: .3, easing: 'cubic-bezier(.45,0,.2,1)' }, { transform: `translateX(${half}px) rotateY(-12deg) translateX(${-half}px)` }], { duration: D, fill: 'both' });
+    a.classList.add('away'); rows.inert = true; void h.offsetWidth; h.classList.add('on');
+    go.onfinish = () => { h.classList.add('near'); fly.focus({ preventScroll: true }); };
+    const back = () => { // 棚にもどす
+      if (going || !h.classList.contains('near')) return; h.classList.remove('near', 'on'); slip();
+      for (const m of [go, turn]) { m.updatePlaybackRate(-1.35); m.play(); }
+      go.onfinish = () => { h.remove(); hand = null; a.classList.remove('away'); rows.inert = false; a.focus({ preventScroll: true }); };
+    };
+    const open = e => { e.preventDefault(); if (h.classList.contains('near')) hold(b, fly); };
+    fly.onclick = open; tag.onclick = open; put.onclick = back; h.onclick = e => { if (e.target === h) back(); }; h.onkeydown = e => { if (e.key === 'Escape') back(); };
   }
   function draw() {
     rows.replaceChildren(); order = 0;
@@ -177,23 +192,23 @@ const BOOKS = [
     const a = el('div', 'sp l', t); fill(a, half, k); el('i', 'gap', t); const c = el('div', 'sp', t); spine(c, true); fill(c, half, k); el('div', 'board', r);
   }
 
-  // ---- 本を手に取る：棚から抜けて、絵本の表紙の位置へ
+  // ---- 本をひらく：手元から、絵本の表紙の位置へ
   function hold(b, a) {
     if (going) return; going = true; take();
     const h = el('div', 'hold', document.body), bk = el('span', 'bk', h), im = pic(b.cover, bk); el('i', '', h).textContent = 'えを ならべています';
     const f = a.getBoundingClientRect(), t = bk.getBoundingClientRect(), s = f.width / t.width, x = f.left + f.width / 2 - t.left - t.width / 2, y = f.top + f.height / 2 - t.top - t.height / 2;
-    a.querySelector('.cv').style.visibility = 'hidden'; a.querySelectorAll('.leak,.mo,.tag').forEach(e => e.style.visibility = 'hidden');
-    const D = calm ? 1 : 1250;
-    bk.animate([{ transform: `translate(${x}px,${y}px) scale(${s})`, easing: 'cubic-bezier(.4,0,.5,1)' }, { transform: `translate(${x}px,${y - f.height * .09}px) scale(${s * 1.05})`, offset: .3, easing: 'cubic-bezier(.45,0,.2,1)' }, { transform: 'none' }], { duration: D, fill: 'both' });
-    im.animate([{ transform: 'rotateY(-15deg)' }, { transform: 'rotateY(-15deg)', offset: .3 }, { transform: 'rotateY(0)' }], { duration: D, fill: 'both', easing: 'ease-in-out' });
+    a.style.visibility = 'hidden'; hand.classList.remove('near');
+    const D = calm ? 1 : 900;
+    bk.animate([{ transform: `translate(${x}px,${y}px) scale(${s})` }, { transform: 'none' }], { duration: D, fill: 'both', easing: 'cubic-bezier(.45,0,.2,1)' });
+    im.animate([{ transform: 'rotateY(-12deg)' }, { transform: 'rotateY(0)' }], { duration: D, fill: 'both', easing: 'ease-in-out' });
     setTimeout(() => {
       location.href = b.href;
     }, D + 60);
   }
-  const back = () => { going = false; out = null; rows.className = ''; document.querySelectorAll('.hold').forEach(e => e.remove()); draw(); };
+  const back = () => { going = false; hand = null; rows.inert = false; document.querySelectorAll('.hold,.hand').forEach(e => e.remove()); draw(); };
   rows.addEventListener('pointerdown', e => { const s = e.target.closest('.s'); if (!s) return; s.classList.remove('t'); void s.offsetWidth; s.classList.add('t'); koto(+s.dataset.i); });
   addEventListener('pageshow', e => { if (e.persisted) back(); });
-  let W0 = innerWidth, H0 = innerHeight; addEventListener('resize', () => { if (innerWidth !== W0 || Math.abs(innerHeight - H0) > 140) { W0 = innerWidth; H0 = innerHeight; draw(); } });
+  let W0 = innerWidth, H0 = innerHeight; addEventListener('resize', () => { if (innerWidth !== W0 || Math.abs(innerHeight - H0) > 140) { W0 = innerWidth; H0 = innerHeight; if (!going) back(); } });
   draw();
   // 絵本の絵を先に読んでおく（ひらいてからの待ち時間をへらす）
   addEventListener('load', () => setTimeout(() => ['sea', 'forest', 'rain', 'rainbow', 'moon', 'rocket', 'shelf', 'page'].forEach(n => { for (const f of [n + '.webp', n + '-m.png']) new Image().src = 'fujita-white-page/img/' + f; }), 2600));
