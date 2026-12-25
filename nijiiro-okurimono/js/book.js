@@ -13,7 +13,10 @@ function boot(IMG) {
   const P = prog(FS_PAGE), F = prog(FS_FINAL), Np = prog(FS_NOISE), use = (p, to) => { gl.useProgram(p.p); gl.bindFramebuffer(gl.FRAMEBUFFER, to ? to.f : null); gl.viewport(0, 0, to ? to.w : cv.width, to ? to.h : cv.height); }, bind = (p, n, i, t) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); gl.uniform1i(p.u[n], i); }, tri = () => gl.drawArrays(gl.TRIANGLES, 0, 3);
   const N = fbo(512, 512, gl.REPEAT); use(Np, N); tri(); gl.bindTexture(gl.TEXTURE_2D, N.t); gl.generateMipmap(gl.TEXTURE_2D); const none = tex(newCanvas(1, 1)), TX = {}, TM = {}, art = k => TX[k] || (IMG[k] ? TX[k] = tex(IMG[k]) : none), msk = k => TM[k] || (IMG[k + '-m'] ? TM[k] = tex(IMG[k + '-m'], 0, 0, 0, false) : none);
 
+  for (const f of FILES) { const k = f.split('.')[0]; if (IMG[k]) continue; const c = IMG[k] = newCanvas(8, 8); if (NAMES.includes(k)) { const x = c.getContext('2d'); x.fillStyle = '#fef6e8'; x.fillRect(0, 0, 8, 8); } } // 届いていない場面は、白い紙にしておく
   NAMES.forEach(k => { art(k); msk(k); }); // 描画中に絵を読み込むと結びつきが崩れるので、先に全部送る
+  // 遅れて届いた絵は、描いていない間に差しかえる
+  arts.late = k => { const m = k.endsWith('-m'), n = m ? k.slice(0, -2) : k, T = m ? TM : TX; if (NAMES.includes(n)) { T[n] && T[n] !== none && gl.deleteTexture(T[n]); delete T[n]; (m ? msk : art)(n); } [cur, nxt].forEach(l => l && l.art && (l.art.key = '')); };
   let W = 390, H = 780, asp = .5, pr = 1, q = 1, A, B, cur, nxt = null, blank, busy = null, peek = 0, shut = 0; const X = window.ehon = { t: 10, manual: false }, land = () => W > H * 1.05;
   const story = id => pages.find(p => p.id === id), R = () => route(st), at = id => R().findIndex(p => p.id === id), told = new Set(), after = () => R()[at(st.page) + 1], before = () => R()[at(st.page) - 1];
   class Leaf {
@@ -168,8 +171,10 @@ function boot(IMG) {
   document.body.classList.add('ready'); requestAnimationFrame(t => { last = t; loop(t); });
 }
 const NAMES = ['ie', 'heya', 'mori', 'tsuki'], THINGS = ['sock', 'robin', 'daichi', 'neru', 'ninjin', 'kyuri', 'hako', 'futa', 'tsutsumi1', 'tsutsumi2', 'tsutsumi3', 'tegami', 'guitar', 'kuma', 'boshi', 'kisha', 'koya', 'tonakai', 'sori', 'hitsuji', 'niji', 'mado'], IMGS = {}; let got = 0;
-const FILES = [...NAMES.flatMap(n => [n + '.webp', n + '-m.png']), ...THINGS.map(n => n + '.webp')], all = FILES.map(f => new Promise(r => { const i = new Image(); i.onload = i.onerror = () => { if (i.naturalWidth) IMGS[f.split('.')[0]] = i; $('msg').textContent = `えを ならべています ${++got} / ${FILES.length}`; r(); }; i.src = 'img/' + f; }));
+const FILES = [...NAMES.flatMap(n => [n + '.webp', n + '-m.png']), ...THINGS.map(n => n + '.webp')], soon = () => { let id; try { id = JSON.parse(localStorage.getItem(SAVE)).page; } catch (e) {} const n = Math.max(0, pages.findIndex(p => p.id === id)); return pages.slice(n, n + 5).flatMap(p => { const g = STAGE[p.id] || {}; return [g.at, g.q]; }).filter(k => NAMES.includes(k)); };
+const arts = loadArt(FILES, IMGS, soon, (n, all) => { $('msg').textContent = `えを ならべています ${n} / ${all}`; });
 const glyphs = [...new Set(pages.flatMap(p => [...linesFor(p, {}), ...linesFor(p, { matsu: 'iku', aizu: 'koke', omoide: 'wao', dare: 'tonakai', okosu: 'okosu', hoshii: 'niji', niji: 'enogu' }), ...(p.options || []).map(o => ({ text: o[1] })), { text: p.hint || '' }]).map(l => l.text + (l.speaker || '')).join('') + YOMI.map(e => e[1]).join('') + 'びよーんぽりっとんぱかっみつけた！ぽふっすうぷくホことんぽろんぱちきらさくドレミファソラシ「」')].join('');
-const fonts = document.fonts ? Promise.race([Promise.all([`500 20px "Zen Maru Gothic"`, `700 20px "Zen Maru Gothic"`, `600 20px "Klee One"`].map(f => document.fonts.load(f, glyphs))), new Promise(r => setTimeout(r, 4500))]).catch(() => 0) : 0;
-Aud.prep(); const covers = ['im-front', 'im-back'].map(i => $(i).decode ? $(i).decode().catch(() => 0) : 0), snd = Promise.race([Aud.build(), new Promise(r => { const w = setInterval(() => { if (Aud.notes) { clearInterval(w); r(); } }, 40); }), new Promise(r => setTimeout(r, 5000))]);
-Promise.all([...all, ...covers, fonts, snd]).then(() => boot(IMGS));
+const css = $('fcss'), sheet = new Promise(r => { if (css.media === 'all') r(); else { css.addEventListener('load', r); css.addEventListener('error', r); } });
+const fonts = document.fonts ? Promise.race([sheet.then(() => Promise.all([`500 20px "Zen Maru Gothic"`, `700 20px "Zen Maru Gothic"`, `600 20px "Klee One"`].map(f => document.fonts.load(f, glyphs)))), new Promise(r => setTimeout(r, 4500))]).catch(() => 0) : 0;
+Aud.prep(); const covers = ['im-front', 'im-back'].map(i => $(i).decode ? Promise.race([$(i).decode().catch(() => 0), new Promise(r => setTimeout(r, 8000))]) : 0), snd = Promise.race([Aud.build(), new Promise(r => { const w = setInterval(() => { if (Aud.notes) { clearInterval(w); r(); } }, 40); }), new Promise(r => setTimeout(r, 5000))]);
+Promise.all([arts.ready, ...covers, fonts, snd]).then(() => boot(IMGS));
