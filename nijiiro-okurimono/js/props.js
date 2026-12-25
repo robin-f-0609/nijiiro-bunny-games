@@ -11,7 +11,7 @@ class Art {
   has(k) { return this.list.includes(k); }
   age(k) { if (!this.l.s.touch) return 99; const h = this.l.hits[this.l.s.touch > 1 && k === 0 && !this.multi ? 'x' : k]; return h == null ? 99 : this.t - h; }
   // i行目が出てから、w秒待って、d秒かけて0→1
-  on(i, w = 0, d = .7) { const m = this.l.marks[i]; return m ? clamp((this.tt + (this.l.read ? this.rt : 0) - m[0] - w) / d, 0, 1) : 0; }
+  on(i, w = 0, d = .7) { if (this.l.bridge) return 1; const m = this.l.marks[i]; return m ? clamp((this.tt + (this.l.read ? this.rt : 0) - m[0] - w) / d, 0, 1) : 0; }
   op(...a) { this.ops.push(a); }
   put(n, x, y, w, o = {}) { if ((o.al ?? 1) > .003) this.op('put', n, x, y, w, o); if (o.hit != null) { const im = this.IMG[n], h = w * 1.5 * im.height / im.width * (o.sy || 1), ox = o.ox ?? .5, oy = o.oy ?? 1; this.spots.push({ x: x + (.5 - ox) * w, y: y + (.5 - oy) * h, rx: w / 2 + (o.pad || .02), ry: h / 2 + (o.pad || .02) * 1.5, k: o.hit }); } }
   spot(x, y, r, k) { this.spots.push({ x, y, rx: r, ry: r * 1.5, k }); }
