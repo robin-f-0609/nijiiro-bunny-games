@@ -148,7 +148,7 @@ const BOOKS = [
     const e = el('span', 'bs'), l = el('span', '', e);
     if (b.spine) e.style.backgroundImage = `url(${b.spine})`;
     else { const i = (n * 5 + 1) % 12, [w, h] = SPINES[i], sx = .2 * 574 / w, sy = 574 / h; e.style.cssText = `background:url(hondana/spines.webp) calc(${(-132 * i - (132 - w) / 2) * sx}*var(--k)) 100%/calc(${1584 * sx}*var(--k)) calc(${560 * sy}*var(--k))`; }
-    let len = 0; for (const [, base, kana] of b.title.matchAll(/([一-龠々]+)《(.+?)》|([^《》])/g).map(m => [0, m[1] || m[3], m[2]])) {
+    let len = 0; for (const [, base, kana] of [...b.title.matchAll(/([一-龠々]+)《(.+?)》|([^《》])/g)].map(m => [0, m[1] || m[3], m[2]])) {
       len += base.length; if (!kana) { l.append(base); continue; }
       const r = el('ruby', '', l); r.append(base); el('rt', '', r).textContent = kana;
     }
