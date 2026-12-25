@@ -171,8 +171,8 @@ function boot(IMG) {
   document.body.classList.add('ready'); requestAnimationFrame(t => { last = t; loop(t); });
 }
 const NAMES = ['ie', 'heya', 'mori', 'tsuki'], THINGS = ['sock', 'robin', 'daichi', 'neru', 'ninjin', 'kyuri', 'hako', 'futa', 'tsutsumi1', 'tsutsumi2', 'tsutsumi3', 'tegami', 'guitar', 'kuma', 'boshi', 'kisha', 'koya', 'tonakai', 'sori', 'hitsuji', 'niji', 'mado'], IMGS = {}; let got = 0;
-const FILES = [...NAMES.flatMap(n => [n + '.webp', n + '-m.png']), ...THINGS.map(n => n + '.webp')], soon = () => { let id; try { id = JSON.parse(localStorage.getItem(SAVE)).page; } catch (e) {} const n = Math.max(0, pages.findIndex(p => p.id === id)); return pages.slice(n, n + 5).flatMap(p => { const g = STAGE[p.id] || {}; return [g.at, g.q]; }).filter(k => NAMES.includes(k)); };
-const arts = loadArt(FILES, IMGS, soon, (n, all) => { $('msg').textContent = `えを ならべています ${n} / ${all}`; });
+const FILES = [...NAMES.flatMap(n => [n + '.webp', n + '-m.png']), ...THINGS.map(n => n + '.webp')];
+const arts = loadArt(FILES, IMGS, (n, all) => { $('msg').textContent = `えを ならべています ${n} / ${all}`; });
 const glyphs = [...new Set(pages.flatMap(p => [...linesFor(p, {}), ...linesFor(p, { matsu: 'iku', aizu: 'koke', omoide: 'wao', dare: 'tonakai', okosu: 'okosu', hoshii: 'niji', niji: 'enogu' }), ...(p.options || []).map(o => ({ text: o[1] })), { text: p.hint || '' }]).map(l => l.text + (l.speaker || '')).join('') + YOMI.map(e => e[1]).join('') + 'びよーんぽりっとんぱかっみつけた！ぽふっすうぷくホことんぽろんぱちきらさくドレミファソラシ「」')].join('');
 const css = $('fcss'), sheet = new Promise(r => { if (css.media === 'all') r(); else { css.addEventListener('load', r); css.addEventListener('error', r); } });
 const fonts = document.fonts ? Promise.race([sheet.then(() => Promise.all([`500 20px "Zen Maru Gothic"`, `700 20px "Zen Maru Gothic"`, `600 20px "Klee One"`].map(f => document.fonts.load(f, glyphs)))), new Promise(r => setTimeout(r, 4500))]).catch(() => 0) : 0;

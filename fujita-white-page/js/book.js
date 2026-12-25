@@ -181,8 +181,8 @@ function boot(IMG) {
   document.body.classList.add('ready'); requestAnimationFrame(t => { last = t; loop(t); });
 }
 const NAMES = ['sea', 'forest', 'rain', 'rainbow', 'moon', 'rocket', 'shelf', 'page'], IMGS = {}; let got = 0;
-const FILES = [...['rocket', ...NAMES.filter(n => n !== 'rocket')].flatMap(n => [n + '.webp', n + '-m.png']), 'miokuri.webp'], soon = () => { let id; try { id = JSON.parse(localStorage.getItem(SAVE)).page; } catch (e) {} const n = Math.max(0, pages.findIndex(p => p.id === id)); return pages.slice(n, n + 5).flatMap(p => { const g = STAGE[p.id] || {}; return [g.at, g.q]; }).filter(k => NAMES.includes(k)); };
-const arts = loadArt(FILES, IMGS, soon, (n, all) => { $('msg').textContent = `えを ならべています ${n} / ${all}`; });
+const FILES = [...['rocket', ...NAMES.filter(n => n !== 'rocket')].flatMap(n => [n + '.webp', n + '-m.png']), 'miokuri.webp'];
+const arts = loadArt(FILES, IMGS, (n, all) => { $('msg').textContent = `えを ならべています ${n} / ${all}`; });
 const glyphs = pages.map(p => (typeof p.lines === 'function' ? [...p.lines({ sea: 'bath' }), ...p.lines({ rain: 'hat' })] : p.lines).map(l => l.text + (l.speaker || '')).join('')).join('') + YOMI.map(e => e[1]).join('') + 'うみとってもおおきなおふろあめのつぶ「」';
 const css = $('fcss'), sheet = new Promise(r => { if (css.media === 'all') r(); else { css.addEventListener('load', r); css.addEventListener('error', r); } });
 const fonts = document.fonts ? Promise.race([sheet.then(() => Promise.all([`500 20px "Zen Maru Gothic"`, `700 20px "Zen Maru Gothic"`, `600 20px "Klee One"`].map(f => document.fonts.load(f, glyphs)))), new Promise(r => setTimeout(r, 4500))]).catch(() => 0) : 0;

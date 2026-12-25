@@ -14,12 +14,12 @@ function compose(lines, w, fs, center) { const c = compose.c || (compose.c = new
   return { out, h: y, dur: Math.max(.4, t), marks }; }
 function paintText(c, L, x, y, pr) { c.textBaseline = 'middle'; c.textAlign = 'left'; for (const g of L.out) { c.font = g.fo; c.fillStyle = `rgb(255,${Math.round(clamp(g.t / L.dur, 0, 1) * 240) + 4},${Math.round(g.col * 255)})`; c.fillText(g.ch, x + g.x, y + g.y); if (g.y_) { const z = g.fz * (g.fz < 16 ? .54 : .47); c.font = `500 ${z}px ${FONT}`; c.textAlign = 'center'; c.fillText(g.y_, x + g.x + g.cw * g.n / 2, y + g.y - g.fz * .5 - z * .56); c.textAlign = 'left'; } } }
 // 絵の読みこみ：お話の順に、4枚ずつ。12秒たっても届かない絵は、もう一度たのむ（はじめのが先に届けば、それを使う）
-// ひらいてよいのは、ぜんぶそろったとき。10秒をすぎたら、いまの場面の絵（need）があれば。12秒なにも届かないか、20秒たったら、そのままひらく。遅れた絵は late で受けとる
-function loadArt(files, IMG, need, tell) {
-  const L = { late: null }, wait = [...files], t0 = performance.now(), key = f => f.split('.')[0]; let got = 0, last = t0, open;
-  const settle = (f, i) => { got++; last = performance.now(); if (i) { IMG[key(f)] = i; L.late && L.late(key(f)); } tell(got, files.length); next(); check(); };
+// ひらくのは、ぜんぶそろったとき。20秒たってもそろわなければ、先にひらいて、遅れた絵は late で受けとる
+function loadArt(files, IMG, tell) {
+  const L = { late: null }, wait = [...files], t0 = performance.now(), key = f => f.split('.')[0]; let got = 0, open;
+  const settle = (f, i) => { got++; if (i) { IMG[key(f)] = i; L.late && L.late(key(f)); } tell(got, files.length); next(); check(); };
   function one(f) { let done = false, tries = 0, dead = 0; const ask = () => { const i = new Image(), n = tries++; i.onload = () => { if (!done) { done = true; settle(f, i); } }; i.onerror = () => { if (done) return; if (tries < 3) setTimeout(() => done || ask(), 800 * tries); else if (++dead) { done = true; settle(f, null); } }; i.src = 'img/' + f + (n ? '?r=' + n : ''); if (n < 2) setTimeout(() => { if (!done && tries === n + 1) { if (!n) next(); ask(); } }, 12000); }; ask(); }
   function next() { const f = wait.shift(); f && one(f); }
-  function check() { const now = performance.now(); if (got === files.length || now - t0 > 10000 && need().every(k => IMG[k]) || now - last > 12000 || now - t0 > 20000) open(); }
+  function check() { if (got === files.length || performance.now() - t0 > 20000) open(); }
   L.ready = new Promise(r => { const w = setInterval(check, 250); open = () => { clearInterval(w); r(); }; }); for (let i = 0; i < 4; i++) next(); return L;
 }
