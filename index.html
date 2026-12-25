@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#1c1d47">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Klee+One:wght@600&family=Zen+Maru+Gothic:wght@500;700&display=swap">
 <style>
-:root{color-scheme:light;--ink:#40372e;--hand:"Klee One","Hiragino Maru Gothic ProN",sans-serif;--bh:clamp(220px,38vh,460px);--win:min(56vw,27vh);--k:calc(var(--bh)/574)}
+:root{color-scheme:light;--ink:#40372e;--hand:"Klee One","Hiragino Maru Gothic ProN",sans-serif;--bh:clamp(220px,38vh,460px);--win:min(56vw,27vh);--k:calc(var(--bh)/574);--bw:calc(var(--bh)*.72);--sw:calc(var(--bh)*.2)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{background:#1c1d47}
 body{margin:0;color:var(--ink);font:500 15px/1.9 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;-webkit-user-select:none;user-select:none;overflow-x:clip}
@@ -42,17 +42,29 @@ h1{margin:5px 0 0;font:600 22px/1.2 var(--hand);letter-spacing:0;white-space:now
 .row+.row{margin-top:86px}
 .things{position:absolute;left:0;right:0;bottom:42px;display:flex;align-items:flex-end;z-index:2}
 .board{position:absolute;left:0;right:0;bottom:0;height:52px;background:url(hondana/board.webp) 50% 0/600px 56px;box-shadow:0 18px 22px -4px rgba(9,7,34,.62)}
-.sp{flex:1 1 0;min-width:0;display:flex;align-items:flex-end;overflow:visible;gap:1px}.sp.l{justify-content:flex-end;padding-right:calc(var(--bh)*.05)}.sp.r{padding-left:calc(var(--bh)*.13)}
+.sp{flex:1 1 0;min-width:0;display:flex;align-items:flex-end;overflow:visible;gap:1px}.sp.l{justify-content:flex-end}
 .s{flex:none;height:calc(var(--h)*var(--k));width:calc(var(--w)*var(--k));background:url(hondana/spines.webp) calc((var(--i)*-132 - (132 - var(--w))/2)*var(--k)) 100%/calc(1584*var(--k)) auto;transform-origin:50% 100%;box-shadow:-5px 4px 9px rgba(12,8,40,.4)}
 .s.lean{rotate:11deg;transform-origin:100% 100%;margin-left:calc(var(--bh)*.17);box-shadow:none}
 .s.t{animation:ko .5s}@keyframes ko{0%,100%{transform:none}22%{transform:translateY(-7px) rotate(-3.2deg)}48%{transform:rotate(2.4deg)}70%{transform:rotate(-1.2deg)}}
 .gap{flex:none;width:calc(var(--bh)*.44)}
-/* 表紙がこちらを向いた本 */
-.book{position:relative;flex:none;display:block;height:var(--bh);width:calc(var(--bh)*.72);color:inherit;text-decoration:none;perspective:1100px;z-index:3;touch-action:manipulation}
-.cv{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(-15deg);transition:transform .4s}
-.book:hover .cv,.book:focus-visible .cv{transform:rotateY(-9deg) translateY(-5px)}
+.hint{position:relative;z-index:2;margin:86px 0 0;text-align:center;font:600 16px/1.6 var(--hand);color:#fbe9c4;text-shadow:0 1px 8px #0b0c2c}.hint+.row{margin-top:30px}
+/* 題名の入った本：しまってあるときは背表紙、さわると引き出されて表紙がこちらを向く */
+.book{position:relative;flex:none;display:block;height:var(--bh);width:var(--sw);margin:0 1px;color:inherit;text-decoration:none;perspective:1100px;z-index:2;touch-action:manipulation;transition:width .8s .22s cubic-bezier(.45,0,.2,1),margin .8s .22s cubic-bezier(.45,0,.2,1)}
+.book.open{width:var(--bw);margin:0 calc(var(--bh)*.07) 0 calc(var(--bh)*.035);z-index:3}
+.cv{position:absolute;left:0;top:0;width:var(--bw);height:100%;transform-style:preserve-3d;transform-origin:0 50%;transform:translateX(var(--sw)) rotateY(90deg);transition:transform .8s .22s cubic-bezier(.45,0,.2,1)}
+.open .cv{transform:translateZ(calc(var(--bw)*-.13)) rotateY(-15deg)}
+.book:not(.open):hover .cv,.book:not(.open):focus-visible .cv{transform:translate(var(--sw),-7px) rotateY(90deg);transition:transform .25s}
+.book.open.still:hover .cv,.book.open.still:focus-visible .cv{transform:translate3d(0,-5px,calc(var(--bw)*-.08)) rotateY(-9deg);transition:transform .4s}
+/* しまってある本は、ときどき少しだけ顔を出す */
+.book:not(.open){animation:nudge 8s 3s infinite}.book:not(.open)+.book:not(.open){animation-delay:3.35s}@keyframes nudge{0%,9%,100%{transform:none}3%{transform:translateY(-7px)}6%{transform:translateY(-5px)}}
+.book.pull{animation:pull 1.05s both}@keyframes pull{0%{transform:none}24%{transform:translateY(-6.5%) scale(1.03)}60%{transform:translateY(-6.5%) scale(1.05)}100%{transform:none}}
 .cv>img{position:absolute;inset:0;width:100%;height:100%;border-radius:2.400%/1.700%;box-shadow:-10px 9px 20px rgba(10,6,30,.55)}
+.bs{position:absolute;right:100%;top:0;width:var(--sw);height:100%;transform-origin:100% 50%;transform:rotateY(-90deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;background:50% 100%/100% 100%;border-radius:3px 3px 1px 1px;box-shadow:-5px 4px 9px rgba(12,8,40,.4)}
+.bs span{position:absolute;left:11%;right:11%;top:6.5%;height:71%;display:flex;align-items:center;justify-content:center;background:url(hondana/label.webp) 0 0/100% 100%;writing-mode:vertical-rl;font:600 calc(var(--bh)*min(.07,.63/var(--n)))/1 var(--hand);white-space:nowrap;color:#33281d;filter:drop-shadow(-1px 2px 2px rgba(20,8,10,.5))}
+.bs rt{font-size:.42em;line-height:1}
 .pg{position:absolute;left:100%;top:.9%;bottom:.6%;width:calc(var(--bh)*.11);transform-origin:0 50%;transform:rotateY(90deg);background:repeating-linear-gradient(90deg,#f7e7bd 0 1px,#dcc48f 1px 2px,#f2dfae 2px 4px);border-right:3px solid #4b2f24}
+/* 表紙が見えているときだけ出すもの */
+.peek,.tag{transition:opacity .35s .85s,transform .35s .85s}.book:not(.open) :is(.peek,.tag){opacity:0;transition:opacity .15s;pointer-events:none}.book:not(.open) .peek{transform:translateY(40%)}.book:not(.open) :is(.leak,.mo){display:none}
 .leak{position:absolute;left:95%;top:-3%;width:34%;height:106%;translate:-14% 0;background:radial-gradient(closest-side,rgba(255,240,186,.95),rgba(255,206,116,.42) 46%,transparent);mix-blend-mode:screen;pointer-events:none;animation:leak 6.5s 3s both infinite}
 @keyframes leak{0%,46%,100%{opacity:.12;scale:.8 1}62%{opacity:1;scale:1.15 1}74%{opacity:.72;scale:1 1}}
 .mo{position:absolute;left:102%;top:var(--y);width:6px;height:6px;border-radius:50%;background:#fff3c8;box-shadow:0 0 9px 3px rgba(255,220,140,.8);opacity:0;pointer-events:none;animation:mo 6.5s var(--d) infinite}
@@ -62,7 +74,9 @@ h1{margin:5px 0 0;font:600 22px/1.2 var(--hand);letter-spacing:0;white-space:now
 .tag::before{content:"";position:absolute;left:12px;bottom:58%;width:2px;height:46px;background:#c9a268;rotate:9deg;transform-origin:50% 100%}
 @keyframes tg{0%,100%{rotate:-3deg}50%{rotate:1.5deg}}
 /* 読み終えたお話から来たもの */
-.gift{position:absolute;z-index:4;bottom:-19px;left:calc(50% - var(--bh)*.6);width:calc(var(--bh)*.56);pointer-events:none}.gift img{display:block;width:100%;filter:drop-shadow(-2px 5px 3px rgba(20,10,30,.6))}
+.gift{position:absolute;z-index:4;bottom:-19px;left:calc(var(--bh)*-.2);width:calc(var(--bh)*var(--gw));pointer-events:none;transform-origin:0 100%;transition:left .6s .3s,scale .6s .3s}.gift img{display:block;width:100%;filter:drop-shadow(-2px 5px 3px rgba(20,10,30,.6))}
+.book+.book.open .gift{left:calc(var(--bh)*-.03)}
+.book:not(.open) .gift{left:calc(var(--sw)*.5 - var(--bh)*var(--gw)*var(--gs)*.5);scale:var(--gs)}
 /* 棚の下のメモ */
 .memo{position:relative;z-index:2;margin:64px auto 0;width:min(330px,88vw);padding:24px 26px 22px;background:url(hondana/paper.webp) 0 0/100% 100%;rotate:.8deg;font-size:14px;filter:drop-shadow(-3px 7px 7px rgba(10,8,36,.45))}
 .memo p{margin:0 0 8px}.memo a{color:inherit;display:inline-block;padding:6px 0;text-underline-offset:4px}
@@ -93,20 +107,22 @@ h1{margin:5px 0 0;font:600 22px/1.2 var(--hand);letter-spacing:0;white-space:now
 </main>
 <div class="night"></div><div class="edge"></div>
 <script>
-// お話を増やすときは、ここに一冊ずつ足す（段は自動で増える）
+// お話を増やすときは、ここに一冊ずつ足す（並びも段も、自動で増える）
+// title は背表紙に入る題名。漢字のふりがなは《》で書く。spine は背表紙の絵。書かなければ、棚の無地の本に題名が入る
 const BOOKS = [
-  { id: 'fujita-white-page', name: 'ふじた ちきゅう旅行記', href: 'fujita-white-page/index.html', cover: 'fujita-white-page/img/cover.webp',
+  { id: 'fujita-white-page', name: 'ふじた ちきゅう旅行記', title: 'ふじた ちきゅう旅行記《りょこうき》', spine: 'hondana/spine-fujita.webp', href: 'fujita-white-page/index.html', cover: 'fujita-white-page/img/cover.webp',
     save: 'nijiiro:fujita-white-page:into:v1', first: 'P01', peek: 'hondana/photo.webp', gift: 'hondana/carrot.webp' },
-  { id: 'nijiiro-okurimono', name: 'にじいろの贈り物', href: 'nijiiro-okurimono/index.html', cover: 'nijiiro-okurimono/img/hyoshi.webp',
+  { id: 'nijiiro-okurimono', name: 'にじいろの贈り物', title: 'にじいろの贈《おく》り物《もの》', spine: 'hondana/spine-okurimono.webp', href: 'nijiiro-okurimono/index.html', cover: 'nijiiro-okurimono/img/hyoshi.webp',
     save: 'nijiiro:nijiiro-okurimono:v1', first: 'P01', peek: 'nijiiro-okurimono/img/tegami.webp', gift: 'nijiiro-okurimono/img/sock.webp', giftW: .21 },
 ];
 {
   const SPINES = [[88,430],[74,500],[102,392],[70,470],[82,528],[96,410],[68,486],[86,444],[110,372],[76,512],[64,428],[92,476]];
-  const rows = document.getElementById('rows'), DONE = 'nijiiro:hondana:v1', calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const rows = document.getElementById('rows'), DONE = 'nijiiro:hondana:v1', OUT = 'nijiiro:hondana:out:v1', calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
   const get = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
   const el = (t, c, p) => { const e = document.createElement(t); if (c) e.className = c; p && p.append(e); return e; };
   const pic = (src, p, c) => { const i = el('img', c, p); i.alt = ''; i.src = src; i.draggable = false; return i; };
-  let order = 0;
+  const keep = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  let going = false, order = 0, out = get(OUT); if (!BOOKS.some(b => b.id === out)) out = BOOKS[0].id; // out：いま表紙を見せている本
 
   // ---- 音（さわったときだけ）
   let ac; const snd = f => { try { ac = ac || new (window.AudioContext || webkitAudioContext)(); ac.resume(); f(ac, ac.currentTime + .01); } catch (e) {} };
@@ -115,36 +131,54 @@ const BOOKS = [
   const koto = i => snd((a, t) => { hit(a, t, 190 + i * 13, .16, .09, 'triangle'); hit(a, t + .11, 150 + i * 11, .09, .08, 'triangle'); });
   const take = () => snd((a, t) => { rub(a, t, .42, .2); [62, 69, 74, 78].forEach((m, i) => hit(a, t + .34 + i * .11, 440 * 2 ** ((m - 69) / 12), .075, 1.3)); });
 
+  const slip = () => snd((a, t) => { rub(a, t, .5, .17); hit(a, t + .86, 170, .12, .1, 'triangle'); });
+
   // ---- 棚をならべる
   const spine = (p, lean) => { const c = order / 12 | 0, i = (order++ % 12 * [5, 7, 11, 1][c % 4] + c * 4) % 12, s = el('i', lean ? 's lean' : 's', p); s.style.cssText = `--i:${i};--w:${SPINES[i][0]};--h:${SPINES[i][1]}`; s.dataset.i = i; return SPINES[i][0]; };
   const fill = (p, w, k, lean) => { let x = 0; while (x < w) x += spine(p) * k + 1; if (lean) spine(p, true); };
-  function book(b, p) {
-    const s = get(b.save) || {}, done = (get(DONE) || {})[b.id], a = el('a', 'book', p); a.href = b.href || '#';
+  function back1(b, n) { // 背表紙
+    const e = el('span', 'bs'), l = el('span', '', e);
+    if (b.spine) e.style.backgroundImage = `url(${b.spine})`;
+    else { const i = (n * 5 + 1) % 12, [w, h] = SPINES[i], sx = .2 * 574 / w, sy = 574 / h; e.style.cssText = `background:url(hondana/spines.webp) calc(${(-132 * i - (132 - w) / 2) * sx}*var(--k)) 100%/calc(${1584 * sx}*var(--k)) calc(${560 * sy}*var(--k))`; }
+    let len = 0; for (const [, base, kana] of b.title.matchAll(/([一-龠々]+)《(.+?)》|([^《》])/g).map(m => [0, m[1] || m[3], m[2]])) {
+      len += base.length; if (!kana) { l.append(base); continue; }
+      const r = el('ruby', '', l); r.append(base); el('rt', '', r).textContent = kana;
+    }
+    l.style.setProperty('--n', len); return e;
+  }
+  function book(b, p, n) {
+    const s = get(b.save) || {}, done = (get(DONE) || {})[b.id], a = el('a', 'book', p); a.href = b.href; a.draggable = false;
     if (b.peek) pic(b.peek, a, 'peek');
-    const cv = el('span', 'cv', a); pic(b.cover, cv); el('span', 'pg', cv);
-    if (b.href) { el('span', 'leak', a); for (let i = 0; i < 4; i++) el('span', 'mo', a).style.cssText = `--y:${22 + i * 17}%;--x:${14 + i * 9}px;--d:${3 + i * .28}s`; }
-    const word = !b.href ? 'つぎの おはなし' : s.page && s.page !== b.first ? 'つづきから よむ' : done ? 'また よむ' : 'よんでみる';
-    el('span', 'tag', a).textContent = word; a.setAttribute('aria-label', `${b.name}。${word}`);
-    if (b.gift && done) { const g = el('span', 'gift', a); pic(b.gift, g); if (b.giftW) g.style.width = `calc(var(--bh)*${b.giftW})`; }
-    a.onclick = e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); b.href ? hold(b, a) : koto(4); };
+    const cv = el('span', 'cv', a); pic(b.cover, cv); el('span', 'pg', cv); cv.append(back1(b, n));
+    el('span', 'leak', a); for (let i = 0; i < 4; i++) el('span', 'mo', a).style.cssText = `--y:${22 + i * 17}%;--x:${14 + i * 9}px;--d:${3 + i * .28}s`;
+    const word = s.page && s.page !== b.first ? 'つづきから よむ' : done ? 'また よむ' : 'よんでみる';
+    el('span', 'tag', a).textContent = word;
+    if (b.gift && done) { const g = el('span', 'gift', a), w = b.giftW || .56; pic(b.gift, g); g.style.cssText = `--gw:${w};--gs:${.19 / w}`; }
+    a.show = on => { a.classList.toggle('open', on); a.classList.remove('still', 'pull'); a.setAttribute('aria-label', on ? `${b.name}。${word}` : `${b.name}。本を ひきだす`); };
+    a.show(b.id === out); if (b.id === out) a.classList.add('still');
+    a.onclick = e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); a.classList.contains('open') ? a.classList.contains('still') && hold(b, a) : pull(b, a); };
+  }
+  // 背表紙をさわった本を引き出して、前に出ていた本は棚にもどす
+  function pull(b, a) {
+    if (going) return; slip(); keep(OUT, out = b.id);
+    rows.querySelectorAll('.book.open').forEach(e => e.show(false));
+    a.show(true); a.classList.add('pull'); setTimeout(() => { if (a.classList.contains('open')) { a.classList.remove('pull'); a.classList.add('still'); } }, calm ? 0 : 1080);
   }
   function draw() {
     rows.replaceChildren(); order = 0;
-    const W = rows.clientWidth, probe = el('div', 'book', rows), H = probe.offsetHeight, bw = probe.offsetWidth; probe.remove();
-    const k = H / 574, list = BOOKS;
-    const cols = Math.max(1, Math.min(4, Math.floor(W / (bw * 1.9))));
-    for (let n = 0; n < list.length; n += cols) {
-      const r = el('section', 'row', rows), t = el('div', 'things', r), L = list.slice(n, n + cols), w = (W - L.length * bw) / (L.length + 1);
-      L.forEach((b, i) => { const sp = el('div', 'sp ' + (i ? 'r' : 'l'), t); fill(sp, w - H * (i ? .3 : .02), k); book(b, t); });
-      fill(el('div', 'sp r', t), w, k); el('div', 'board', r);
+    const W = rows.clientWidth, H = parseFloat(getComputedStyle(el('div', 'row', rows)).height) - 56; rows.replaceChildren();
+    const k = H / 574, sw = H * .2 + 2, cols = Math.max(2, Math.min(9, 1 + Math.floor((W - H * .825 - 36) / sw)));
+    for (let n = 0; n < BOOKS.length; n += cols) {
+      const r = el('section', 'row', rows), t = el('div', 'things', r), L = BOOKS.slice(n, n + cols), w = (W - L.length * sw) / 2;
+      const a = el('div', 'sp l', t); fill(a, w, k); L.forEach((b, i) => book(b, t, n + i)); fill(el('div', 'sp', t), w, k); el('div', 'board', r);
     }
+    if (BOOKS.length > 1) el('p', 'hint', rows).textContent = 'せなかを さわると、本が でてくるよ';
     // つぎのお話のために、あけてある段
     const r = el('section', 'row', rows), t = el('div', 'things', r), g = H * .5, half = (W - g) / 2; r.setAttribute('aria-hidden', 'true');
     const a = el('div', 'sp l', t); fill(a, half, k); el('i', 'gap', t); const c = el('div', 'sp', t); spine(c, true); fill(c, half, k); el('div', 'board', r);
   }
 
   // ---- 本を手に取る：棚から抜けて、絵本の表紙の位置へ
-  let going = false;
   function hold(b, a) {
     if (going) return; going = true; take();
     const h = el('div', 'hold', document.body), bk = el('span', 'bk', h), im = pic(b.cover, bk); el('i', '', h).textContent = 'えを ならべています';
