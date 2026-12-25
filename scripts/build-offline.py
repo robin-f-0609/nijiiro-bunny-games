@@ -26,8 +26,8 @@ css += '''
 '''
 html = re.sub(r'<link rel="stylesheet"[^>]*>', '<style>' + css + '</style>', html)
 html = re.sub(r'<script type="module"[^>]*></script>', '', html)
-shelf = f'''<section id="offline-shelf" hidden aria-label="おはなしのほんだな">
-<img class="logo" src="{assets['logo']}" alt="にじいろばにー"><h1>おはなしの<br>ほんだな</h1>
+shelf = f'''<section id="offline-shelf" hidden aria-label="つきのうらの としょしつ">
+<img class="logo" src="{assets['logo']}" alt="にじいろばにー"><h1>つきのうらの<br>としょしつ</h1>
 <p>読んで、想像して、ときどき手伝って。<br>きみと一緒に、すすむお話。</p>
 <a class="shelf-book" href="#read"><img src="{assets['book']}" alt="ひらいた本"><p>『わくわくロケット』 はじまりのものがたり</p><h2>ふじた地球旅行記<br>さいごの、しろいページ</h2><p>海、森、雨、そして空いっぱいの虹。<br>旅のページを、一緒に書いてみませんか。</p><span class="next">本をひらく　›</span></a>
 <p>親子で読み聞かせても、ひとりで読んでも。<br>音を出さなくても遊べます。</p></section>'''

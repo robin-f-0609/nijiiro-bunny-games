@@ -1,4 +1,4 @@
-# にじいろばにー おはなしのほんだな
+# にじいろばにー つきのうらの としょしつ
 
 『ふじた地球旅行記 ― さいごの、しろいページ』第8稿を、文章を中心に読む参加型デジタル絵本として実装したものです。
 
@@ -20,7 +20,7 @@
 
 ## 開く
 
-スマートフォンでは [おはなしのほんだな](https://robin-f-0609.github.io/nijiiro-bunny-games/) か [絵本を直接ひらく](https://robin-f-0609.github.io/nijiiro-bunny-games/fujita-earth-trip/) をブラウザで開いてください。ホーム画面に追加すると、次回からそこから開けます。
+スマートフォンでは [つきのうらの としょしつ](https://robin-f-0609.github.io/nijiiro-bunny-games/) か [絵本を直接ひらく](https://robin-f-0609.github.io/nijiiro-bunny-games/fujita-earth-trip/) をブラウザで開いてください。ホーム画面に追加すると、次回からそこから開けます。
 
 `fujita-white-page-play.html` は開発用のオフライン試遊ファイルです。スマートフォンのファイルプレビューではJavaScriptが動作しない場合があるため、スマートフォンへの配布には上記のHTTPSリンクを使ってください。
 

@@ -224,7 +224,7 @@ function render() {
   if (current.end) {
     const end = element('div', 'end-actions');
     const replay = button('もういちど よむ', 'choice', () => { if (performance.now() - lastNavigation < 380) return; state = fresh(); save(); lastNavigation = performance.now(); render(); }); replay.dataset.afterText = ''; end.append(replay);
-    const shelf = element('a', 'shelf-link', 'おはなしの ほんだなへ'); shelf.href = '../'; end.append(shelf); pageElement.append(end);
+    const shelf = element('a', 'shelf-link', 'つきのうらの としょしつへ'); shelf.href = '../'; end.append(shelf); pageElement.append(end);
   }
   if (current.id === 'P01') pageElement.append(element('p', 'reading-hint', 'タップで全文を表示。もう一度で、つぎのページへ。'));
   beginText();
